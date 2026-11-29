@@ -1,0 +1,14 @@
+{
+  "name": "ratchet",
+  "version": "0.1.0",
+  "description": "A flaky-test detector and quarantine ledger: re-run tests with varied seeds and clock offsets, record evidence, and quarantine without hiding failures.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "exports": { ".": "./src/index.js", "./package.json": "./package.json" },
+  "bin": { "ratchet": "./src/cli.js" },
+  "files": ["src", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/" },
+  "keywords": ["flaky-tests", "testing", "quarantine", "determinism", "ci", "zero-dependency"],
+  "license": "MIT",
+  "sideEffects": false
+}
