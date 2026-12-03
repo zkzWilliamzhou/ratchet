@@ -1,5 +1,5 @@
 {
-  "name": "@zkzwilliamzhou/ratchet",
+  "name": "@zkz-william/ratchet",
   "version": "0.1.0",
   "description": "A flaky-test detector and quarantine ledger: re-run tests with varied seeds and clock offsets, record evidence, and quarantine without hiding failures.",
   "type": "module",
