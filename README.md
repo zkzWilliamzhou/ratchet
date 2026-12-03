@@ -1,5 +1,7 @@
 # Ratchet
 
+> **Install note (2026-12-03):** the unscoped name on the public registry belongs to a different project. This repository is not published there. Use the GitHub install command below until the scoped package `@zkzwilliamzhou/ratchet` is released.
+
 A flaky-test detector and quarantine ledger. Ratchet re-runs any command with varied `RATCHET_SEED` and `RATCHET_CLOCK_OFFSET` values, records pass/fail evidence in an append-only JSONL ledger, and writes a machine-readable quarantine file. It is framework-agnostic: it works from exit codes and optional TAP-like `ok`/`not ok` lines.
 
 Requires Node 20 or newer. Zero runtime dependencies.
@@ -8,7 +10,7 @@ Requires Node 20 or newer. Zero runtime dependencies.
 
 ```sh
 npm install ./ratchet-0.1.0.tgz      # from a local pack
-# or: npm install ratchet            # when published
+# or: npm installNone github:zkzWilliamzhou/ratchet            # when published
 ```
 
 ## CLI
