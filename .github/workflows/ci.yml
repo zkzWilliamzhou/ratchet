@@ -1,5 +1,9 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -10,9 +14,19 @@ jobs:
           node-version: "20"
       - name: Install dependencies
         run: |
-          if [ -f package-lock.json ]; then npm ci --ignore-scripts; elif [ -f package.json ]; then npm install --ignore-scripts; fi
+          if [ -f package-lock.json ]; then
+            npm ci --ignore-scripts
+          elif [ -f package.json ]; then
+            npm install --ignore-scripts --no-audit --no-fund
+          else
+            echo "package.json missing"
+            exit 1
+          fi
       - name: Run tests
-        run: npm test --if-present
+        run: npm test
       - name: Syntax check
         run: |
-          for f in $(git ls-files "*.js" "*.mjs" "*.cjs" | head -40); do node --check "$f" >/dev/null 2>&1 || true; done
+          files=$(git ls-files '*.js' '*.mjs' '*.cjs')
+          if [ -n "$files" ]; then
+            for f in $files; do node --check "$f"; done
+          fi
